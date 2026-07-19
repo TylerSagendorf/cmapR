@@ -797,12 +797,11 @@ write_gmt <- function(lst, fname) {
     message(paste(fname, "exists, deleting..."))
     file.remove(fname)
   }
-  for (i in seq_along(lst)) {
-    el <- lst[[i]]
-    ncolumns <- 2 + length(el$entry)
-    write(c(el$head, el$desc, el$entry), file=fname, sep="\t",
-          append=TRUE, ncolumns=ncolumns)
-  }
+  lst <- vapply(lst, function(el) {
+    paste(c(el$head, el$desc, el$entry), collapse = "\t")
+  }, character(1L))
+  lst <- paste(lst, collapse = "\n")
+  write(lst, file=fname, sep="\t", append=FALSE)
 }
 
 #' Read an LXB file and return a matrix
